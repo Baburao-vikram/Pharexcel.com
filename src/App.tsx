@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import type { AppRoute } from './data/pharexcelData';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -9,16 +10,17 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { LeadershipPage } from './pages/LeadershipPage';
 import { MarketAccessPage } from './pages/MarketAccessPage';
 import { ServicesPage } from './pages/ServicesPage';
-import { getPageTitle, normalizeRoute } from './utils/consulting';
+import { normalizeRoute } from './utils/consulting';
 
-export default function App() {
+function AppContent() {
+  const { t } = useLanguage();
   const [route, setRoute] = useState<AppRoute>(() =>
     normalizeRoute(window.location.pathname),
   );
 
   useEffect(() => {
-    document.title = getPageTitle(route);
-  }, [route]);
+    document.title = t.pageTitles[route];
+  }, [route, t]);
 
   useEffect(() => {
     const normalized = normalizeRoute(window.location.pathname);
@@ -72,5 +74,13 @@ export default function App() {
 
       <Footer onNavigate={navigate} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

@@ -1,4 +1,5 @@
 import { ASSETS, COMPANY_INFO, NAV_ITEMS, type AppRoute } from '../data/pharexcelData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { formatTelHref } from '../utils/consulting';
 import { AppLink } from './AppLink';
 
@@ -7,6 +8,8 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-[#072230] text-[#CBD8E0] border-t border-white/10">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 lg:py-14">
@@ -15,12 +18,12 @@ export function Footer({ onNavigate }: FooterProps) {
             <AppLink
               to="/"
               onNavigate={onNavigate}
-              aria-label="Pharexcel Consulting — Go to homepage"
+              aria-label={t.common.logoAria}
               className="inline-flex items-center gap-3 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <img
                 src={ASSETS.logo}
-                alt="Pharexcel Consulting Private Limited logo"
+                alt={t.common.logoAlt}
                 className="w-12 h-12 aspect-square object-contain rounded-full bg-white p-0.5 shrink-0"
               />
               <span className="font-display text-[19px] font-bold tracking-[-0.02em] text-white">
@@ -28,13 +31,14 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
             </AppLink>
             <p className="mt-4 text-[14px] leading-[1.65] text-[#A6BDCB] max-w-sm">
-              {COMPANY_INFO.legalName} — Clinical research, regulatory affairs, toxicology, quality
-              systems, and market access consulting headquartered in {COMPANY_INFO.location}.
+              {t.footer.tagline}
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-display text-[13px] font-semibold text-white mb-3.5">Pages</p>
+            <p className="font-display text-[13px] font-semibold text-white mb-3.5">
+              {t.footer.pagesHeading}
+            </p>
             <ul className="space-y-2 text-[14px]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.path}>
@@ -43,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     onNavigate={onNavigate}
                     className="hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                   >
-                    {item.label}
+                    {t.nav[item.path]}
                   </AppLink>
                 </li>
               ))}
@@ -51,12 +55,15 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div className="md:col-span-4">
-            <p className="font-display text-[13px] font-semibold text-white mb-3.5">Contact</p>
+            <p className="font-display text-[13px] font-semibold text-white mb-3.5">
+              {t.footer.contactHeading}
+            </p>
             <ul className="space-y-2 text-[14px]">
               <li>
                 <a
                   href={formatTelHref(COMPANY_INFO.phone)}
-                  className="hover:text-white transition-colors tab-nums"
+                  dir="ltr"
+                  className="inline-block hover:text-white transition-colors tab-nums"
                 >
                   {COMPANY_INFO.phone}
                 </a>
@@ -64,7 +71,8 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${COMPANY_INFO.primaryEmail}`}
-                  className="hover:text-white transition-colors break-all"
+                  dir="ltr"
+                  className="inline-block hover:text-white transition-colors break-all"
                 >
                   {COMPANY_INFO.primaryEmail}
                 </a>
@@ -72,12 +80,13 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${COMPANY_INFO.secondaryEmail}`}
-                  className="hover:text-white transition-colors break-all"
+                  dir="ltr"
+                  className="inline-block hover:text-white transition-colors break-all"
                 >
                   {COMPANY_INFO.secondaryEmail}
                 </a>
               </li>
-              <li className="text-[#A6BDCB] pt-1">{COMPANY_INFO.location}</li>
+              <li className="text-[#A6BDCB] pt-1">{t.common.location}</li>
               <li className="pt-2.5 flex items-center gap-5 text-[13px]">
                 <a
                   href={COMPANY_INFO.linkedinUrl}
@@ -102,9 +111,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12.5px] text-[#8DA7B8]">
           <p>
-            © {COMPANY_INFO.foundedYear}–2026 {COMPANY_INFO.legalName}. All rights reserved.
+            © {COMPANY_INFO.foundedYear}–2026 {COMPANY_INFO.legalName}. {t.footer.allRightsReserved}
           </p>
-          <p>{COMPANY_INFO.website}</p>
+          <p dir="ltr">{COMPANY_INFO.website}</p>
         </div>
       </div>
     </footer>

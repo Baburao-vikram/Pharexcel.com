@@ -5,7 +5,9 @@ export type ServiceCategory =
   | 'toxicology'
   | 'quality'
   | 'market-access'
-  | 'evidence-training';
+  | 'post-market'
+  | 'training'
+  | 'other-services';
 
 export type RegulatoryRegion =
   | 'all'
@@ -16,7 +18,6 @@ export type RegulatoryRegion =
 
 export interface ServiceOffering {
   id: string;
-  index: string;
   category: Exclude<ServiceCategory, 'all'>;
   categoryLabel: string;
   title: string;
@@ -26,6 +27,14 @@ export interface ServiceOffering {
   standards: string[];
   sectors: string[];
   featured?: boolean;
+}
+
+export interface ResearchPublication {
+  id: string;
+  title: string;
+  authors: string;
+  citation: string;
+  url?: string;
 }
 
 export interface IndustrySector {
@@ -105,31 +114,32 @@ export const COMPANY_INFO = {
 
 export const SERVICE_CATEGORIES: Array<{ id: ServiceCategory; label: string }> = [
   { id: 'all', label: 'All Services' },
-  { id: 'clinical', label: 'Clinical & Pre-Clinical' },
+  { id: 'clinical', label: 'Clinical Research' },
   { id: 'regulatory', label: 'Regulatory Affairs' },
-  { id: 'toxicology', label: 'Toxicology & PDE' },
+  { id: 'toxicology', label: 'Toxicology' },
   { id: 'quality', label: 'Quality Systems' },
   { id: 'market-access', label: 'Market Access' },
-  { id: 'evidence-training', label: 'Evidence & Training' },
+  { id: 'post-market', label: 'Post-Market Support' },
+  { id: 'training', label: 'Training' },
+  { id: 'other-services', label: 'Other Services' },
 ];
 
 export const SERVICES: ServiceOffering[] = [
   {
     id: 'clinical-research',
-    index: '01',
     category: 'clinical',
-    categoryLabel: 'Clinical & Pre-Clinical',
-    title: 'Clinical Research & Project Management',
+    categoryLabel: 'Clinical Research',
+    title: 'Clinical Research Services',
     summary:
-      'End-to-end trial design, execution, pharmacology, pharmacovigilance, and sponsor-aligned clinical program management.',
+      'End-to-end trial design, pharmacology, pharmacovigilance, medical device clinical research, and clinical trial management.',
     description:
       'We manage complex clinical development programs across biologics, small molecules, medical devices, and nutraceuticals—executed strictly in accordance with ICH-GCP guidelines within agreed timelines and budgets.',
     deliverables: [
-      'Pharmacology studies and protocol development',
-      'Clinical trial conduct and multi-site project management',
-      'Pharmacovigilance and safety monitoring frameworks',
-      'Medical device clinical evaluation and investigation support',
-      'Accurate, reliable, audit-ready clinical data management',
+      'Clinical Research',
+      'Pharmacology',
+      'Pharmacovigilance',
+      'Medical Device Clinical Research',
+      'Clinical Trial Management',
     ],
     standards: ['ICH-GCP', 'Schedule Y / NDCT', 'ISO 14155'],
     sectors: ['Pharmaceuticals', 'Medical Devices', 'Nutraceuticals'],
@@ -137,112 +147,145 @@ export const SERVICES: ServiceOffering[] = [
   },
   {
     id: 'regulatory-affairs',
-    index: '02',
     category: 'regulatory',
     categoryLabel: 'Regulatory Affairs',
-    title: 'Drug & Food Regulatory Affairs',
+    title: 'Regulatory Affairs',
     summary:
-      'Complete dossier authoring, electronic submission management, and manufacturing or import licensing across authorities.',
+      'Regulatory strategy, dossier preparation and submission, licensing, approvals, and product registration support.',
     description:
-      'Our regulatory scientists translate complex product data into compliant submissions for pharmaceuticals, food products, cosmetics, and herbal substances—reducing review friction and accelerating approvals.',
+      'Our regulatory scientists translate complex product data into compliant submissions for pharmaceuticals, food products, cosmetics, and herbal substances—including pharma export documentation and FSSAI pathways to reduce review friction.',
     deliverables: [
-      'Dossier preparation (CTD, eCTD, and technical files)',
-      'Dossier submission and authority query management',
-      'Manufacturing, import, and product licensing support',
-      'Food regulatory affairs and FSSAI registration pathways',
-      'Cosmetics registration and pharma export documentation',
+      'Regulatory Strategy',
+      'Dossier Preparation',
+      'Dossier Submission',
+      'Licensing and Regulatory Approvals',
+      'Product Registration Support',
     ],
     standards: ['CDSCO', 'USFDA', 'EMA', 'FSSAI'],
     sectors: ['Pharmaceuticals', 'Food & Nutraceuticals', 'Cosmetics', 'Herbal & AYUSH'],
   },
   {
     id: 'toxicology-pde',
-    index: '03',
     category: 'toxicology',
-    categoryLabel: 'Toxicology & PDE',
-    title: 'Toxicology Services & PDE Monographs',
+    categoryLabel: 'Toxicology',
+    title: 'Toxicology Services',
     summary:
-      'Health-based exposure limit reports, ISO 10993 biological evaluation reports, and regulated toxicity study conduct.',
+      'Permitted Daily Exposure (PDE) reports, toxicity study conduct, Biological Evaluation Reports (BER), and ISO 10993 assessments.',
     description:
-      'Authored since our founding in 2017, our Permitted Daily Exposure (PDE) and Occupational Exposure Limit (OEL) monographs support shared-facility risk assessments for global pharmaceutical manufacturers.',
+      'Authored since our founding in 2017, our Permitted Daily Exposure (PDE) and Occupational Exposure Limit (OEL) monographs support shared-facility risk assessments and biological safety evaluations for global manufacturers.',
     deliverables: [
-      'Permitted Daily Exposure (PDE) and OEL monograph authoring',
-      'Acute, sub-acute, and chronic toxicity study conduct',
-      'Biological Evaluation Reports (BER) per ISO 10993-2018',
-      'Pre-clinical toxicological strategy and gap assessment',
+      'Permitted Daily Exposure (PDE) Reports',
+      'Acute, Sub-acute and Chronic Toxicity Studies',
+      'Biological Evaluation Reports (BER)',
+      'Biocompatibility Assessment as per ISO 10993',
     ],
     standards: ['ISO 10993-2018', 'EMA HBEL', 'ICH Q3'],
     sectors: ['Pharmaceuticals', 'Medical Devices', 'Agrochemicals'],
   },
   {
     id: 'quality-systems',
-    index: '04',
     category: 'quality',
     categoryLabel: 'Quality Systems',
-    title: 'Quality Management & Certifications',
+    title: 'Quality Systems and Compliance',
     summary:
-      'GMP, GCP, GLP compliance frameworks, audit readiness support, and ISO certification consulting across life sciences and food.',
+      'GMP certification support, GCP and GLP compliance, audit support, and ISO 13485:2016, ISO 9001:2015, and ISO 22000 consulting.',
     description:
       'We embed resilient quality systems directly into manufacturing, packaging, and research workflows so your organization passes domestic and international regulatory inspections with confidence.',
     deliverables: [
-      'GMP certification preparation and gap remediation',
-      'GCP and GLP compliance verification',
-      'Internal and regulatory inspection audit support',
-      'ISO 13485:2016 medical device QMS certification',
-      'ISO 9001:2015 and ISO 22000 food safety certification support',
+      'GMP Certification Support',
+      'GCP and GLP Compliance',
+      'Audit Support',
+      'ISO 13485:2016 Certification Support',
+      'ISO 9001:2015 Certification Support',
+      'ISO 22000 Food Safety Certification Support',
     ],
     standards: ['ISO 13485:2016', 'ISO 9001:2015', 'ISO 22000', 'GMP / GCP / GLP'],
     sectors: ['Pharmaceuticals', 'Medical Devices', 'Food & Packaging'],
   },
   {
     id: 'market-access',
-    index: '05',
     category: 'market-access',
     categoryLabel: 'Market Access',
-    title: 'Global Market Access & Commercial Approvals',
+    title: 'Market Access',
     summary:
-      'Cross-border regulatory pathways spanning CE marking, USFDA 510(k), EMA, CDSCO, EFSA, CIB, AYUSH, and export certificates.',
+      'Global regulatory pathways covering CE Marking, US FDA, EMA, CDSCO, FSSAI, EFSA, CIB, AYUSH, and Free Sale Certificates.',
     description:
-      'From initial product classification to commercial entry, we coordinate multi-country registrations and Free Sales Certificates so compliant products reach domestic and export markets without unnecessary delays.',
+      'From initial product classification to commercial entry, we coordinate multi-country registrations and Free Sale Certificates so compliant products reach domestic and export markets without unnecessary delays.',
     deliverables: [
-      'CE marking technical documentation for European entry',
-      'USFDA 510(k) and drug/device clearance consulting',
-      'EMA, EFSA, and CDSCO registration strategies',
-      'Central Insecticides Board (CIB) & AYUSH approvals',
-      'Free Sales Certificates (FSC) and export readiness dossiers',
+      'CE Marking',
+      'US FDA Regulatory Support',
+      'EMA Regulatory Support',
+      'CDSCO',
+      'FSSAI',
+      'EFSA',
+      'Central Insecticides Board (CIB)',
+      'AYUSH',
+      'Free Sale Certificates',
     ],
     standards: ['CE Marking', 'USFDA 510(k)', 'EMA', 'CDSCO', 'CIB', 'AYUSH'],
     sectors: ['Pharmaceuticals', 'Medical Devices', 'Agrochemicals', 'Herbal & AYUSH'],
   },
   {
     id: 'marketing-evidence',
-    index: '06',
-    category: 'evidence-training',
-    categoryLabel: 'Evidence & Training',
-    title: 'Post-Market Evidence & Scientific Publications',
+    category: 'post-market',
+    categoryLabel: 'Post-Market Support',
+    title: 'Marketing and Post-Market Support',
     summary:
-      'PMS studies, patient registries, real-world evidence generation, and peer-reviewed manuscript writing support.',
+      'Post-Marketing Surveillance (PMS) studies, patient registries, and Real-World Evidence (RWE) studies.',
     description:
-      'Sustaining market leadership requires credible clinical evidence after launch. Our medical writers and data scientists design observational studies and translate findings into defensible publications.',
+      'Sustaining market leadership requires credible clinical evidence after launch. Our teams design observational studies, registries, and real-world evidence programs that strengthen product safety and clinical positioning.',
     deliverables: [
-      'Post-Marketing Surveillance (PMS) studies',
-      'Structured patient registry design and management',
-      'Real-World Evidence (RWE) study execution and analytics',
-      'Scientific manuscript writing and publication support',
+      'Post-Marketing Surveillance (PMS) Studies',
+      'Patient Registries',
+      'Real-World Evidence (RWE) Studies',
     ],
     standards: ['ICH E2E', 'STROBE', 'ICMJE'],
     sectors: ['Pharmaceuticals', 'Medical Devices', 'Nutraceuticals'],
   },
   {
-    id: 'preclinical-plant',
-    index: '07',
-    category: 'clinical',
-    categoryLabel: 'Clinical & Pre-Clinical',
-    title: 'Pre-Clinical & Plant / Nutraceutical Research',
+    id: 'capability-training',
+    category: 'training',
+    categoryLabel: 'Training',
+    title: 'Training',
     summary:
-      'Specialized research consulting for botanical extracts, herbal substances, nutraceutical formulations, and agricultural products.',
+      'Professional and technical training delivered through direct knowledge-based workshops and virtual training.',
     description:
-      'Bridging traditional botanical knowledge with contemporary scientific rigor, we support safety profiling, efficacy validation, and regulatory positioning for plant-derived and functional nutrition lines.',
+      'Equip internal regulatory, QA, and clinical operations staff with practical, up-to-date proficiency in ICH-GCP execution, dossier compilation, ISO systems, and toxicology risk fundamentals.',
+    deliverables: [
+      'Professional and Technical Training',
+      'Direct Knowledge-Based Training',
+      'Virtual Training',
+    ],
+    standards: ['ICH-GCP', 'ISO 13485', 'GMP'],
+    sectors: ['Pharmaceuticals', 'Medical Devices', 'Food & Nutraceuticals'],
+  },
+  {
+    id: 'other-services',
+    category: 'other-services',
+    categoryLabel: 'Other Services',
+    title: 'Other Services',
+    summary:
+      'Scientific manuscript writing, medical and scientific writing, research paper preparation, and research publications support.',
+    description:
+      'We support sponsors, researchers, and clinical teams in translating study findings into structured scientific documentation, manuscripts, and peer-reviewed research publications.',
+    deliverables: [
+      'Scientific Manuscript Writing',
+      'Medical and Scientific Writing',
+      'Research Paper Preparation',
+      'Research Publications Support',
+    ],
+    standards: ['ICMJE', 'STROBE', 'CONSORT'],
+    sectors: ['Pharmaceuticals', 'Medical Devices', 'Nutraceuticals', 'Herbal & AYUSH'],
+  },
+  {
+    id: 'preclinical-plant',
+    category: 'clinical',
+    categoryLabel: 'Clinical Research',
+    title: 'Pre-Clinical, Plant & Nutraceutical Research',
+    summary:
+      'Specialized research consulting for pre-clinical studies, botanical extracts, herbal substances, nutraceuticals, and agriculture.',
+    description:
+      'Bridging traditional botanical knowledge with contemporary scientific rigor, we support safety profiling, efficacy validation, and regulatory positioning for pre-clinical, plant-derived, food, and functional nutrition lines.',
     deliverables: [
       'Pre-clinical screening and study coordination',
       'Plant research and herbal formulation evaluation',
@@ -252,23 +295,77 @@ export const SERVICES: ServiceOffering[] = [
     standards: ['GLP', 'FSSAI Nutraceuticals', 'AYUSH'],
     sectors: ['Nutraceuticals', 'Herbal & AYUSH', 'Agrochemicals'],
   },
+];
+
+export const RESEARCH_PUBLICATIONS: ResearchPublication[] = [
   {
-    id: 'capability-training',
-    index: '08',
-    category: 'evidence-training',
-    categoryLabel: 'Evidence & Training',
-    title: 'Regulatory & Scientific Capability Training',
-    summary:
-      'Structured in-person direct knowledge transfer and live virtual training tailored to life-sciences teams.',
-    description:
-      'Equip internal regulatory, QA, and clinical operations staff with practical, up-to-date proficiency in ICH-GCP execution, dossier compilation, ISO systems, and toxicology risk fundamentals.',
-    deliverables: [
-      'Direct in-person knowledge workshops for sponsor teams',
-      'Virtual training modules for distributed operations',
-      'Custom curriculum across GCP, GLP, GMP, and ISO standards',
-    ],
-    standards: ['ICH-GCP', 'ISO 13485', 'GMP'],
-    sectors: ['Pharmaceuticals', 'Medical Devices', 'Food & Nutraceuticals'],
+    id: 'pub-welme',
+    title:
+      'Study to assess the performance and safety of Welme Menstrual Pain relief device in women suffering from primary dysmenorrhoea',
+    authors: 'Baburao Vikram, Anusuya Davi, Rahul Chopra',
+    citation: 'International Journal of Pharmaceutical and Clinical Research, 15(1), 77–84',
+    url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Hc2mDXUAAAAJ&citation_for_view=Hc2mDXUAAAAJ:d1gkVwhDpl0C',
+  },
+  {
+    id: 'pub-grace-hing-dyspepsia',
+    title:
+      'An open labeled, single arm, clinical study to evaluate efficacy and safety of Grace Hing (Hing Oil 15 mg) HPMC capsules in the treatment of abdominal pain and functional dyspepsia',
+    authors: 'Baburao Vikram, Blen Amare, Sunil Gupta',
+    citation: 'Volume 12, Issue 3, 775–784',
+  },
+  {
+    id: 'pub-bc-caps',
+    title:
+      'An open label pilot study to evaluate the efficacy and safety of BC caps for women with abnormal vaginal discharge due to microbial infections: case series',
+    authors: 'Baburao Vikram, Neetu Rawal, Sunil Gupta',
+    citation:
+      'International Journal of Reproduction, Contraception, Obstetrics and Gynaecology, 2022 Apr; 11(4): 1276–1282',
+    url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Hc2mDXUAAAAJ&citation_for_view=Hc2mDXUAAAAJ:qjMakFHDy7sC',
+  },
+  {
+    id: 'pub-neemint',
+    title:
+      'Efficacy and safety of Neemint capsules in an open label single arm trial of patients with gastrointestinal disorders',
+    authors: 'Baburao Vikram, Neetu Rawal, Sunil Gupta',
+    citation: 'International Journal of Research in Medical Sciences, 10(5), 1176–1182',
+    url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Hc2mDXUAAAAJ&citation_for_view=Hc2mDXUAAAAJ:2osOgNQ5qMEC',
+  },
+  {
+    id: 'pub-grace-hing-dysmenorrhea',
+    title:
+      'An open labelled single arm clinical study to evaluate the efficacy and safety of Grace Hing (Hing Oil 15 mg) HPMC capsules in primary dysmenorrhea',
+    authors: 'Baburao Vikram, Harsha AM, Sunil Gupta',
+    citation: 'International Journal of Recent Scientific Research, 13(12(A)), 2730–2734',
+    url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Hc2mDXUAAAAJ&citation_for_view=Hc2mDXUAAAAJ:9yKSN-GCB0IC',
+  },
+  {
+    id: 'pub-exocool',
+    title:
+      'Study to assess the performance and safety of Exocool pain numbing device pain due to vaccination and intravenous cannulation in children',
+    authors: 'Baburao Vikram, Chaithanya KJ, Rahul Chopra',
+    citation: 'International Journal of Pharmaceutical and Clinical Research, 14(11), 259–264',
+    url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Hc2mDXUAAAAJ&citation_for_view=Hc2mDXUAAAAJ:u-x6o8ySG0sC',
+  },
+  {
+    id: 'pub-seraseal',
+    title:
+      'Efficacy and Safety of Seraseal as a Hemostatic and Dural Sealing Agent in Trauma & Emergency Surgery: A Prospective Post-Marketing Observational Study',
+    authors: 'Avinash Melkote, Priyanka D S, Saveen Kumar S, Baburao Vikram, Ajaypal Randhawa',
+    citation: 'International Journal of Neurology and Neurosurgery, Volume 17, Number 2, May–August 2025',
+  },
+  {
+    id: 'pub-ivo',
+    title:
+      'An Open-Labeled, Randomized Clinical Trial to Study the Performance and Safety of an Intravenous Line Organizer (IVO) in a Tertiary Care Hospital',
+    authors: 'Baburao Vikram, Renuka Venkatesh, Shruthi Shetty, Priyanka DS, Saveen Kumar S, Derryl Burke',
+    citation: 'International Journal of Medical Sciences and Nursing Research, 2024; 4(4): 3–15',
+  },
+  {
+    id: 'pub-virulina',
+    title:
+      'A double-blind, placebo-controlled, randomized clinical trial to evaluate the efficacy and safety of Virulina® along with standard treatment as per hospital protocol for the treatment of novel coronavirus (COVID-19)',
+    authors: 'Dishya Sewda, Manick Totade, Baburao Vikram, Anil Kumar Sharma',
+    citation: 'Journal of Drug Delivery & Therapeutics, 2023; 13(9): 91–97',
   },
 ];
 
@@ -500,11 +597,11 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
   {
     id: 'rupavati-vikram',
     name: 'Rupavati Vikram',
-    designation: 'Director & Co-Founder | Human Resources',
+    designation: 'Director',
     summary:
-      'Experience in hospital management, hospitality, patient relations, human resource management and professional training.',
+      'Experience in hospital management, hospitality, patient relations and professional training.',
     photoUrl: '/assets/aistudio/Rupavati-Vikram_4f696d02.png',
-    photoAlt: 'Portrait of Rupavati Vikram, Director & Co-Founder | Human Resources',
+    photoAlt: 'Portrait of Rupavati Vikram, Director',
     photoClassName: 'object-cover object-top',
   },
 ];
@@ -513,11 +610,11 @@ export const ADVISORY_TEAM: TeamMember[] = [
   {
     id: 'navanish-vikram',
     name: 'Navanish Vikram',
-    designation: 'Advisory Consultant',
+    designation: 'Advisory',
     summary:
-      'Focuses on market access, business development and advising clients on business opportunities and market development.',
+      'Focuses on market access, business development and client advisory.',
     photoUrl: '/assets/aistudio/Navanish-Vikram_bd7b27ed.png',
-    photoAlt: 'Portrait of Navanish Vikram, Advisory Consultant',
+    photoAlt: 'Portrait of Navanish Vikram, Advisory',
     photoClassName: 'object-cover object-top scale-[1.35] origin-[50%_10%]',
   },
 ];

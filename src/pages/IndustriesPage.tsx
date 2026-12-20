@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, FlaskConical } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { INDUSTRIES, type AppRoute } from '../data/pharexcelData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface IndustriesPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -39,6 +40,7 @@ function SectorVisualAccent({ id }: { id: string }) {
 }
 
 export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
+  const { t } = useLanguage();
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const primaryIndustries = INDUSTRIES.slice(0, 3);
   const secondaryIndustries = INDUSTRIES.slice(3);
@@ -47,14 +49,13 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
     <>
       <section className="bg-white border-b border-[#DCE4EA] py-14 lg:py-20">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <p className="text-[13px] font-medium text-[#0E668A] mb-3">Industries</p>
+          <p className="text-[13px] font-medium text-[#0E668A] mb-3">{t.industries.eyebrow}</p>
           <div className="max-w-2xl">
             <h1 className="balance-text font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#09354B]">
-              Regulated industries we serve
+              {t.industries.title}
             </h1>
             <p className="mt-4 text-[15.5px] leading-[1.68] text-[#465866] max-w-[60ch]">
-              Pharexcel Consulting provides focused scientific, quality, toxicological, and
-              regulatory support strictly across the six sectors below.
+              {t.industries.description}
             </p>
           </div>
         </div>
@@ -65,6 +66,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {primaryIndustries.map((sector) => {
               const hasFailed = failedImages[sector.id];
+              const ind = t.industries.items[sector.id];
               return (
                 <article
                   key={sector.id}
@@ -74,7 +76,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
                     {sector.imageUrl && !hasFailed ? (
                       <img
                         src={sector.imageUrl}
-                        alt={sector.imageAlt ?? sector.name}
+                        alt={sector.imageAlt ?? ind?.name ?? sector.name}
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [sector.id]: true }))
@@ -84,7 +86,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#09354B] text-white">
                         <FlaskConical className="w-7 h-7 mb-2 opacity-80" aria-hidden="true" />
-                        <span className="font-display text-sm font-medium">{sector.name}</span>
+                        <span className="font-display text-sm font-medium">{ind?.name ?? sector.name}</span>
                       </div>
                     )}
                   </div>
@@ -93,16 +95,16 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
                     <div>
                       <p className="text-[12px] font-mono text-[#647685] tab-nums">{sector.visualCode}</p>
                       <h2 className="mt-1.5 font-display text-[20px] font-semibold tracking-[-0.015em] text-[#09354B]">
-                        {sector.name}
+                        {ind?.name ?? sector.name}
                       </h2>
                       <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#465866]">
-                        {sector.shortDesc}
+                        {ind?.shortDesc ?? sector.shortDesc}
                       </p>
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-[#EDF2F5]">
                       <p className="text-[12.5px] text-[#465866] leading-relaxed">
-                        {sector.scope.join(' · ')}
+                        {(ind?.scope ?? sector.scope).join(' · ')}
                       </p>
                     </div>
                   </div>
@@ -112,31 +114,34 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           </div>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {secondaryIndustries.map((sector) => (
-              <article
-                key={sector.id}
-                className="p-6 border border-[#DCE4EA] rounded-lg bg-white flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <SectorVisualAccent id={sector.id} />
-                    <span className="text-[12px] font-mono text-[#647685] tab-nums">{sector.visualCode}</span>
+            {secondaryIndustries.map((sector) => {
+              const ind = t.industries.items[sector.id];
+              return (
+                <article
+                  key={sector.id}
+                  className="p-6 border border-[#DCE4EA] rounded-lg bg-white flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 mb-4">
+                      <SectorVisualAccent id={sector.id} />
+                      <span className="text-[12px] font-mono text-[#647685] tab-nums">{sector.visualCode}</span>
+                    </div>
+                    <h2 className="font-display text-[19px] font-semibold tracking-[-0.015em] text-[#09354B]">
+                      {ind?.name ?? sector.name}
+                    </h2>
+                    <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#465866]">
+                      {ind?.shortDesc ?? sector.shortDesc}
+                    </p>
                   </div>
-                  <h2 className="font-display text-[19px] font-semibold tracking-[-0.015em] text-[#09354B]">
-                    {sector.name}
-                  </h2>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#465866]">
-                    {sector.shortDesc}
-                  </p>
-                </div>
 
-                <div className="mt-5 pt-4 border-t border-[#EDF2F5]">
-                  <p className="text-[12.5px] text-[#465866] leading-relaxed">
-                    {sector.scope.join(' · ')}
-                  </p>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-5 pt-4 border-t border-[#EDF2F5]">
+                    <p className="text-[12.5px] text-[#465866] leading-relaxed">
+                      {(ind?.scope ?? sector.scope).join(' · ')}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -145,10 +150,10 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#09354B]">
-              Looking for sector-specific consulting support?
+              {t.industries.ctaHeading}
             </h2>
             <p className="mt-1.5 text-[15px] text-[#465866]">
-              Explore our full services list or speak directly with our team in Bengaluru.
+              {t.industries.ctaDesc}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -157,15 +162,15 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
               onNavigate={onNavigate}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 text-[14px] font-medium text-[#09354B] border border-[#C6D2DB] hover:bg-[#F1F6F9] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4D6E]"
             >
-              View Services
+              {t.common.viewServices}
             </AppLink>
             <AppLink
               to="/contact"
               onNavigate={onNavigate}
               className="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-[#0A4D6E] hover:bg-[#09354B] rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4D6E]"
             >
-              <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <span>{t.common.contactUs}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
             </AppLink>
           </div>
         </div>

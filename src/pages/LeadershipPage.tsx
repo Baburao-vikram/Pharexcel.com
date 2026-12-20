@@ -1,7 +1,10 @@
 import { LeadershipAdvisorySection } from '../components/LeadershipAdvisorySection';
 import { COMPANY_INFO } from '../data/pharexcelData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function LeadershipPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <section className="bg-white border-b border-[#DCE4EA] py-14 lg:py-20">
@@ -10,7 +13,7 @@ export function LeadershipPage() {
             {COMPANY_INFO.name}
           </p>
           <h1 className="balance-text font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#09354B]">
-            Leadership &amp; Advisory
+            {t.leadership.title}
           </h1>
         </div>
       </section>

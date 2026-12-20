@@ -1,9 +1,13 @@
 import { UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { ADVISORY_TEAM, LEADERSHIP_TEAM, type TeamMember } from '../data/pharexcelData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function ProfileCard({ member }: { member: TeamMember }) {
+  const { t } = useLanguage();
   const [failed, setFailed] = useState(false);
+  const translated =
+    t.leadership.members[member.id as keyof typeof t.leadership.members];
 
   return (
     <article className="bg-white border border-[#DCE4EA] rounded-lg overflow-hidden flex flex-col">
@@ -11,7 +15,7 @@ function ProfileCard({ member }: { member: TeamMember }) {
         {!failed ? (
           <img
             src={member.photoUrl}
-            alt={member.photoAlt}
+            alt={translated?.photoAlt ?? member.photoAlt}
             onError={() => setFailed(true)}
             className={`w-full h-full ${member.photoClassName}`}
           />
@@ -28,10 +32,10 @@ function ProfileCard({ member }: { member: TeamMember }) {
           {member.name}
         </h3>
         <p className="mt-1 text-[13.5px] font-medium text-[#0E668A]">
-          {member.designation}
+          {translated?.designation ?? member.designation}
         </p>
         <p className="mt-3.5 pt-3.5 border-t border-[#EDF2F5] text-[14.5px] leading-[1.6] text-[#465866]">
-          {member.summary}
+          {translated?.summary ?? member.summary}
         </p>
       </div>
     </article>
@@ -45,13 +49,14 @@ interface LeadershipAdvisorySectionProps {
 export function LeadershipAdvisorySection({
   asStandalonePage = false,
 }: LeadershipAdvisorySectionProps) {
+  const { t } = useLanguage();
   const SectionHeading = asStandalonePage ? 'h2' : 'h3';
 
   return (
     <div className="space-y-14 lg:space-y-16">
       <div>
         <SectionHeading className="font-display text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#09354B] pb-4 border-b border-[#DCE4EA]">
-          Leadership
+          {t.leadership.leadershipHeading}
         </SectionHeading>
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {LEADERSHIP_TEAM.map((member) => (
@@ -62,7 +67,7 @@ export function LeadershipAdvisorySection({
 
       <div>
         <SectionHeading className="font-display text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#09354B] pb-4 border-b border-[#DCE4EA]">
-          Advisory
+          {t.leadership.advisoryHeading}
         </SectionHeading>
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {ADVISORY_TEAM.map((member) => (
