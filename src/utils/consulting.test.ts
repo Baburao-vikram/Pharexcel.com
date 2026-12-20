@@ -69,7 +69,7 @@ test('LEADERSHIP_TEAM and ADVISORY_TEAM reflect exact updated designations and z
   );
   assert.deepEqual(
     ADVISORY_TEAM.map((m) => ({ name: m.name, designation: m.designation })),
-    [{ name: 'Navanish Vikram', designation: 'Advisory' }],
+    [{ name: 'Navanish', designation: 'Business Advisor' }],
   );
   for (const member of [...LEADERSHIP_TEAM, ...ADVISORY_TEAM]) {
     assert.ok(member.photoUrl.startsWith('/assets/aistudio/'));
@@ -256,7 +256,7 @@ test('TRANSLATIONS cover every route, service, industry, authority, and team mem
     'Founder, CEO & Director',
   );
   assert.equal(TRANSLATIONS.en.leadership.members['rupavati-vikram'].designation, 'Director');
-  assert.equal(TRANSLATIONS.en.leadership.members['navanish-vikram'].designation, 'Advisory');
+  assert.equal(TRANSLATIONS.en.leadership.members['navanish-vikram'].designation, 'Business Advisor');
 });
 
 test('PAGE_SEO has unique titles/descriptions, canonical URLs, valid lengths, and JSON-LD', () => {

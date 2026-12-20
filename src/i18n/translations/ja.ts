@@ -181,9 +181,9 @@ export const ja: TranslationBundle = {
         photoAlt: '取締役 Rupavati Vikram のポートレート',
       },
       'navanish-vikram': {
-        designation: 'アドバイザリー',
+        designation: 'ビジネスアドバイザー',
         summary: '市場参入、事業開発およびクライアント向けアドバイザリーに注力しています。',
-        photoAlt: 'アドバイザリー Navanish Vikram のポートレート',
+        photoAlt: 'ビジネスアドバイザー Navanish のポートレート',
       },
     },
   },

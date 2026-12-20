@@ -187,10 +187,10 @@ export const de: TranslationBundle = {
         photoAlt: 'Porträt von Rupavati Vikram, Direktorin',
       },
       'navanish-vikram': {
-        designation: 'Beratung',
+        designation: 'Unternehmensberater',
         summary:
           'Schwerpunkte in Marktzugang, Geschäftsentwicklung und Kundenberatung.',
-        photoAlt: 'Porträt von Navanish Vikram, Beratung',
+        photoAlt: 'Porträt von Navanish, Unternehmensberater',
       },
     },
   },

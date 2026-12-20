@@ -181,9 +181,9 @@ export const ko: TranslationBundle = {
         photoAlt: 'Rupavati Vikram 이사 인물 사진',
       },
       'navanish-vikram': {
-        designation: '자문',
+        designation: '비즈니스 자문',
         summary: '시장 진입, 사업 개발 및 고객 자문 분야에 집중하고 있습니다.',
-        photoAlt: 'Navanish Vikram 자문 인물 사진',
+        photoAlt: 'Navanish 비즈니스 자문 인물 사진',
       },
     },
   },

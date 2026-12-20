@@ -610,12 +610,12 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
 export const ADVISORY_TEAM: TeamMember[] = [
   {
     id: 'navanish-vikram',
-    name: 'Navanish Vikram',
-    designation: 'Advisory',
+    name: 'Navanish',
+    designation: 'Business Advisor',
     summary:
       'Focuses on market access, business development and client advisory.',
     photoUrl: '/assets/aistudio/Navanish-Vikram_bd7b27ed.png',
-    photoAlt: 'Portrait of Navanish Vikram, Advisory',
+    photoAlt: 'Portrait of Navanish, Business Advisor',
     photoClassName: 'object-cover object-top scale-[1.35] origin-[50%_10%]',
   },
 ];

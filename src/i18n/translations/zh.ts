@@ -180,9 +180,9 @@ export const zh: TranslationBundle = {
         photoAlt: '董事 Rupavati Vikram 肖像',
       },
       'navanish-vikram': {
-        designation: '顾问',
+        designation: '商业顾问',
         summary: '专注于市场准入、业务拓展与客户咨询。',
-        photoAlt: '顾问 Navanish Vikram 肖像',
+        photoAlt: '商业顾问 Navanish 肖像',
       },
     },
   },
