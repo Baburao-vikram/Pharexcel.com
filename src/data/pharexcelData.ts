@@ -58,12 +58,36 @@ export interface CompanyPillar {
 }
 
 export const ASSETS = {
+  logo: '/src/assets/images/pharexcel_logo.jpg',
   heroLab: '/src/assets/images/hero_clinical_lab_1797754486791.jpg',
   pharmaResearch: '/src/assets/images/sector_pharma_research_1797754486504.jpg',
   medicalDevices: '/src/assets/images/sector_medical_devices_1797754487191.jpg',
   botanicalNutra: '/src/assets/images/sector_botanical_nutra_1797754488470.jpg',
   aboutStudio: '/src/assets/images/about_bangalore_studio_1797754486909.jpg',
 };
+
+export type AppRoute =
+  | '/'
+  | '/about'
+  | '/leadership'
+  | '/services'
+  | '/industries'
+  | '/market-access'
+  | '/contact';
+
+export interface NavItem {
+  label: string;
+  path: AppRoute;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Services', path: '/services' },
+  { label: 'Industries', path: '/industries' },
+  { label: 'Market Access', path: '/market-access' },
+  { label: 'Contact Us', path: '/contact' },
+];
 
 export const COMPANY_INFO = {
   name: 'Pharexcel Consulting',
@@ -449,5 +473,51 @@ export const COMPANY_PILLARS: CompanyPillar[] = [
       'Deliver quality regulatory and research outputs within realistic, sponsor-aligned timelines.',
       'Raise the benchmark consistently across scientific analysis, compliance, and client communication.',
     ],
+  },
+];
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  designation: string;
+  summary: string;
+  photoUrl: string;
+  photoAlt: string;
+  photoClassName: string;
+}
+
+export const LEADERSHIP_TEAM: TeamMember[] = [
+  {
+    id: 'babarao-vikram',
+    name: 'Babarao Vikram',
+    designation: 'Founder, CEO & Director',
+    summary:
+      '23 years of experience in the pharmaceutical and healthcare sectors. MS Pharma, with expertise in pharmacy, toxicology and pharmaceutical consulting.',
+    photoUrl: '/assets/aistudio/Baburao-vikram_515c0e0f.png',
+    photoAlt: 'Portrait of Babarao Vikram, Founder, CEO & Director',
+    photoClassName: 'object-cover object-top',
+  },
+  {
+    id: 'rupavati-vikram',
+    name: 'Rupavati Vikram',
+    designation: 'Director & Co-Founder | Human Resources',
+    summary:
+      'Experience in hospital management, hospitality, patient relations, human resource management and professional training.',
+    photoUrl: '/assets/aistudio/Rupavati-Vikram_4f696d02.png',
+    photoAlt: 'Portrait of Rupavati Vikram, Director & Co-Founder | Human Resources',
+    photoClassName: 'object-cover object-top',
+  },
+];
+
+export const ADVISORY_TEAM: TeamMember[] = [
+  {
+    id: 'navanish-vikram',
+    name: 'Navanish Vikram',
+    designation: 'Advisory Consultant',
+    summary:
+      'Focuses on market access, business development and advising clients on business opportunities and market development.',
+    photoUrl: '/assets/aistudio/Navanish-Vikram_bd7b27ed.png',
+    photoAlt: 'Portrait of Navanish Vikram, Advisory Consultant',
+    photoClassName: 'object-cover object-top scale-[1.35] origin-[50%_10%]',
   },
 ];

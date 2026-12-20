@@ -1,83 +1,76 @@
-import { useCallback, useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
+import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { IndustriesSection } from './components/IndustriesSection';
-import { MarketAccessSection } from './components/MarketAccessSection';
-import { ServiceDetailDialog } from './components/ServiceDetailDialog';
-import { ServicesSection } from './components/ServicesSection';
-import type { ServiceCategory, ServiceOffering } from './data/pharexcelData';
+import type { AppRoute } from './data/pharexcelData';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { LeadershipPage } from './pages/LeadershipPage';
+import { MarketAccessPage } from './pages/MarketAccessPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { getPageTitle, normalizeRoute } from './utils/consulting';
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
-  const [selectedService, setSelectedService] = useState<ServiceOffering | null>(null);
-  const [prefilledServiceId, setPrefilledServiceId] = useState<string>('');
+  const [route, setRoute] = useState<AppRoute>(() =>
+    normalizeRoute(window.location.pathname),
+  );
 
-  const scrollToSection = useCallback((id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  useEffect(() => {
+    document.title = getPageTitle(route);
+  }, [route]);
+
+  useEffect(() => {
+    const normalized = normalizeRoute(window.location.pathname);
+    if (normalized !== window.location.pathname) {
+      window.history.replaceState({}, '', normalized);
     }
+
+    const handlePopState = () => {
+      setRoute(normalizeRoute(window.location.pathname));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleNavigateContact = useCallback(() => {
-    scrollToSection('contact');
-  }, [scrollToSection]);
+  const navigate = useCallback((nextRoute: AppRoute) => {
+    const target = normalizeRoute(nextRoute);
+    if (window.location.pathname !== target) {
+      window.history.pushState({}, '', target);
+    }
+    setRoute(target);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
-  const handleExploreCategory = useCallback(
-    (category: ServiceCategory) => {
-      setActiveCategory(category);
-      scrollToSection('services');
-    },
-    [scrollToSection],
-  );
-
-  const handleInquireFromDialog = useCallback(
-    (serviceId: string) => {
-      setPrefilledServiceId(serviceId);
-      setSelectedService(null);
-      window.setTimeout(() => {
-        scrollToSection('contact');
-        const nameInput = document.getElementById('inquiry-full-name');
-        if (nameInput instanceof HTMLInputElement) {
-          nameInput.focus({ preventScroll: true });
-        }
-      }, 60);
-    },
-    [scrollToSection],
-  );
+  const renderPage = () => {
+    switch (route) {
+      case '/about':
+        return <AboutPage onNavigate={navigate} />;
+      case '/leadership':
+        return <LeadershipPage />;
+      case '/services':
+        return <ServicesPage onNavigate={navigate} />;
+      case '/industries':
+        return <IndustriesPage onNavigate={navigate} />;
+      case '/market-access':
+        return <MarketAccessPage onNavigate={navigate} />;
+      case '/contact':
+        return <ContactPage />;
+      case '/':
+      default:
+        return <HomePage onNavigate={navigate} />;
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFB] text-[#0F1E29]">
-      <Header onNavigateContact={handleNavigateContact} />
+      <Header currentRoute={route} onNavigate={navigate} />
 
-      <main className="flex-1">
-        <HeroSection onBookConsultation={handleNavigateContact} />
+      <main className="flex-1">{renderPage()}</main>
 
-        <ServicesSection
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-          onSelectService={setSelectedService}
-        />
-
-        <IndustriesSection onExploreCategory={handleExploreCategory} />
-
-        <MarketAccessSection />
-
-        <AboutSection />
-
-        <ContactSection prefilledServiceId={prefilledServiceId} />
-      </main>
-
-      <Footer />
-
-      <ServiceDetailDialog
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-        onInquire={handleInquireFromDialog}
-      />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }

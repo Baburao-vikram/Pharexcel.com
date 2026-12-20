@@ -1,26 +1,41 @@
 import type {
+  AppRoute,
   RegulatoryAuthority,
   RegulatoryRegion,
   ServiceCategory,
   ServiceOffering,
 } from '../data/pharexcelData';
 
-export interface InquiryFormData {
-  fullName: string;
-  organization: string;
-  email: string;
-  phone: string;
-  serviceId: string;
-  industry: string;
-  message: string;
+const VALID_ROUTES: readonly AppRoute[] = [
+  '/',
+  '/about',
+  '/leadership',
+  '/services',
+  '/industries',
+  '/market-access',
+  '/contact',
+];
+
+const ROUTE_TITLES: Record<AppRoute, string> = {
+  '/': 'Pharexcel Consulting — Clinical Research, Regulatory & Toxicology',
+  '/about': 'About Us — Pharexcel Consulting',
+  '/leadership': 'Leadership & Advisory — Pharexcel Consulting',
+  '/services': 'Services — Pharexcel Consulting',
+  '/industries': 'Industries — Pharexcel Consulting',
+  '/market-access': 'Market Access — Pharexcel Consulting',
+  '/contact': 'Contact Us — Pharexcel Consulting',
+};
+
+export function normalizeRoute(pathname: string): AppRoute {
+  const cleaned = pathname.trim().replace(/\/+$/, '') || '/';
+  if ((VALID_ROUTES as readonly string[]).includes(cleaned)) {
+    return cleaned as AppRoute;
+  }
+  return '/';
 }
 
-export interface InquiryValidationErrors {
-  fullName?: string;
-  email?: string;
-  phone?: string;
-  serviceId?: string;
-  message?: string;
+export function getPageTitle(route: AppRoute): string {
+  return ROUTE_TITLES[route];
 }
 
 export function filterServicesByCategory(
@@ -50,43 +65,6 @@ export function findServiceById(
   return services.find((item) => item.id === id);
 }
 
-export function validateInquiry(data: InquiryFormData): InquiryValidationErrors {
-  const errors: InquiryValidationErrors = {};
-
-  if (!data.fullName.trim() || data.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter your full name.';
-  }
-
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!data.email.trim()) {
-    errors.email = 'Please enter your work email address.';
-  } else if (!emailPattern.test(data.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
-  }
-
-  if (data.phone.trim()) {
-    const digitsOnly = data.phone.replace(/\D/g, '');
-    if (digitsOnly.length < 7 || digitsOnly.length > 15) {
-      errors.phone = 'Please enter a valid contact number (7–15 digits).';
-    }
-  }
-
-  if (!data.serviceId.trim()) {
-    errors.serviceId = 'Please select a primary area of inquiry.';
-  }
-
-  if (!data.message.trim() || data.message.trim().length < 15) {
-    errors.message = 'Please share a brief project summary (at least 15 characters).';
-  }
-
-  return errors;
-}
-
-export function hasValidationErrors(errors: InquiryValidationErrors): boolean {
-  return Object.keys(errors).length > 0;
-}
-
-export function buildInquiryReference(timestampMs: number): string {
-  const shortCode = String(Math.abs(Math.floor(timestampMs))).slice(-6);
-  return `PX-${shortCode}`;
+export function formatTelHref(phone: string): string {
+  return `tel:${phone.replace(/[^+\d]/g, '')}`;
 }
