@@ -108,7 +108,7 @@ export const COMPANY_INFO = {
   primaryEmail: 'info@pharexcelconsulting.com',
   secondaryEmail: 'pharexcelconsulting@gmail.com',
   website: 'www.pharexcelconsulting.com',
-  websiteUrl: 'https://www.pharexcelconsulting.com',
+  websiteUrl: 'https://pharexcel.com',
   facebookUrl: 'https://www.facebook.com/pharexcelconsulting',
   linkedinUrl: 'https://www.linkedin.com/company/13678879/',
 };

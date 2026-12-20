@@ -1,6 +1,6 @@
 import { ADVISORY_TEAM, COMPANY_INFO, LEADERSHIP_TEAM, type AppRoute } from '../data/pharexcelData';
 
-export const SITE_URL = 'https://www.pharexcelconsulting.com';
+export const SITE_URL = 'https://pharexcel.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-pharexcel.jpg`;
 
 export interface RouteSeoMeta {
