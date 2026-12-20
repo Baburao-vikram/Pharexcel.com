@@ -2,13 +2,13 @@ import type { TranslationBundle } from '../types';
 
 export const en: TranslationBundle = {
   pageTitles: {
-    '/': 'Pharexcel Consulting — Clinical Research, Regulatory & Toxicology',
-    '/about': 'About Us — Pharexcel Consulting',
-    '/leadership': 'Leadership & Advisory — Pharexcel Consulting',
-    '/services': 'Services — Pharexcel Consulting',
-    '/industries': 'Industries — Pharexcel Consulting',
-    '/market-access': 'Market Access — Pharexcel Consulting',
-    '/contact': 'Contact Us — Pharexcel Consulting',
+    '/': 'Pharexcel Consulting | Pharmaceutical Consulting India',
+    '/about': 'About Pharexcel Consulting | Pharma & CRO Experts',
+    '/leadership': 'Leadership & Advisory | Pharexcel Consulting',
+    '/services': 'Clinical, Regulatory, Toxicology & Analytical Services',
+    '/industries': 'Industries Served | Pharma, Biotech & Medical Devices',
+    '/market-access': 'Market Access | CDSCO, AYUSH, FDA & CE Marking India',
+    '/contact': 'Contact Pharexcel Consulting | Bengaluru, India',
   },
   common: {
     location: 'Bengaluru, Karnataka, India',
@@ -43,22 +43,22 @@ export const en: TranslationBundle = {
     locationShort: 'Bengaluru, India',
     heroTitle: 'Clinical research, toxicology, and regulatory consulting from bench to market.',
     heroDesc:
-      'Full-service scientific and regulatory consulting for pharmaceuticals, medical devices, nutraceuticals, herbal substances, cosmetics, and agrochemicals—built on transparency, accurate submissions, and effective strategy.',
+      'Pharmaceutical consulting in India covering clinical research consulting, regulatory affairs consulting, toxicology consulting, medical devices, nutraceuticals, herbal substances, cosmetics, and agrochemicals—built on transparency, accurate submissions, and effective strategy.',
     exploreServices: 'Explore Services',
     heroCaption:
-      'Dossier preparation, PDE monographs, ICH-GCP trial management, quality systems, and global market access support.',
+      'CTD dossier preparation, PDE monographs, ICH-GCP clinical trial management, quality systems, and global market access support.',
     credentials: [
       { value: 'Since 2017', label: 'Incorporated under MSME in Bengaluru, India' },
-      { value: 'ICH-GCP / GLP', label: 'Compliance across clinical and pre-clinical studies' },
-      { value: 'ISO & PDE', label: 'ISO 13485:2016, ISO 10993-2018 & HBEL reports' },
-      { value: '6 Verticals', label: 'Pharma, devices, nutraceuticals, herbals, cosmetics & agro' },
+      { value: 'ICH-GCP / GLP', label: 'Compliance across clinical trials and pre-clinical studies' },
+      { value: 'ISO & PDE', label: 'ISO 13485:2016, ISO 10993-2018 & HBEL assessments' },
+      { value: '6 Verticals', label: 'Pharma, biotech, devices, nutraceuticals, cosmetics & agro' },
     ],
     overviewEyebrow: 'Overview',
-    overviewHeading: 'Multidisciplinary expertise across regulated life sciences',
+    overviewHeading: 'Multidisciplinary pharmaceutical consulting across regulated life sciences',
     overviewP1:
-      'Founded in 2017 in Bengaluru, India, Pharexcel Consulting Private Limited was established on the premise that medical devices, pharmaceuticals, nutraceuticals, agrochemicals, and herbal substances require disciplined scientific evidence and dependable regulatory execution.',
+      'Founded in 2017 in Bengaluru, India, Pharexcel Consulting Private Limited provides pharmaceutical consulting and regulatory affairs consulting on the premise that medical devices, pharmaceuticals, biotechnology, nutraceuticals, agrochemicals, and herbal substances require disciplined scientific evidence and dependable execution.',
     overviewP2:
-      'We work as a client-focused, flexible, and cost-effective partner—combining clinical research, pre-clinical strategy, toxicology reporting, quality management systems, and regulatory dossier authoring to support product lifecycles responsibly.',
+      'We work as a client-focused, flexible, and cost-effective partner—combining clinical research consulting, pharmaceutical development strategy, toxicology reporting, analytical services coordination, quality management systems, and CTD dossier authoring to support product lifecycles responsibly.',
     overviewCta: 'Learn more about us',
     servicesEyebrow: 'Core Capabilities',
     servicesHeading: 'Key consulting services',
@@ -67,9 +67,9 @@ export const en: TranslationBundle = {
     industriesHeading: 'Industries served',
     exploreIndustries: 'Explore industries',
     marketAccessEyebrow: 'Market Access',
-    marketAccessHeading: 'Regulatory pathways across domestic and global agencies',
+    marketAccessHeading: 'Regulatory pathways and market access consulting across global agencies',
     marketAccessDesc:
-      'We support product classification, technical dossier compilation, licensing coordination, and export certification across authorities in India, Europe, and the United States.',
+      'We provide market access consulting in India supporting product classification, CTD dossier compilation, CDSCO regulatory consultancy, AYUSH licensing, FDA 510(k) submission, CE marking, and export certification across India, Europe, and the United States.',
     marketAccessCta: 'View Market Access Capabilities',
     whyEyebrow: 'Why Choose Us',
     whyHeading: 'Reasons to work with Pharexcel Consulting',
@@ -102,20 +102,20 @@ export const en: TranslationBundle = {
   about: {
     eyebrow: 'About Us',
     estPrefix: 'Est.',
-    title: 'Scientific integrity, transparency, and practical regulatory delivery.',
+    title: 'Pharmaceutical consulting, scientific integrity, and practical regulatory delivery.',
     introBeforeLegal: 'Incorporated in 2017 under MSME in Bengaluru, Karnataka, India, ',
     introAfterLegal:
-      ' is a full-service CRO and regulatory consulting firm supporting life-sciences and regulated consumer industries.',
-    whoHeading: 'Who we are & our expertise',
+      ' is a full-service CRO and pharmaceutical regulatory consulting firm supporting life-sciences and regulated consumer industries.',
+    whoHeading: 'Who we are & our pharmaceutical consulting expertise',
     whoParagraphs: [
-      'Pharexcel Consulting Private Limited engages in the conduct of clinical trials, pre-clinical studies, toxicology studies, and regulatory support for the pharmaceuticals, biotech, medical devices, nutraceuticals, herbal, agrochemical, food, and cosmetics industries.',
-      'Our firm has authored PDE and OEL reports since inception for pharmaceutical companies and has expanded into food manufacturing and packaging consulting for FSSAI registration and ISO 22000 certification support.',
-      'We bring clinical trial and project management experience across complex clinical development programs for biologics and small molecules—aligned with sponsor timelines, budgets, and milestones.',
+      'Pharexcel Consulting Private Limited provides clinical research consulting in India, pre-clinical studies, toxicology consulting, analytical services coordination, and regulatory affairs consulting for the pharmaceuticals, biotechnology, medical devices, nutraceuticals, herbal, agrochemical, food, and cosmetics industries.',
+      'Our firm has authored Permitted Daily Exposure (PDE) and Occupational Exposure Limit (OEL) reports since inception for pharmaceutical companies and supports food manufacturing and packaging clients with FSSAI registration and ISO 22000 certification support.',
+      'We bring clinical trial management and project management experience across complex pharmaceutical development programs for biologics and small molecules—aligned with sponsor timelines, budgets, and milestones.',
     ],
     approachHeading: 'Our approach',
     approachParagraphs: [
-      'Product development strategy is critical throughout the life cycle of a molecule or device. We integrate closely with client teams and assist at every stage of research, documentation, and compliance.',
-      'Pharexcel Consulting Private Limited is client-focused, flexible, and cost-effective. Our data scientists combine scientific, regulatory, data management, analytics, and technology skills to produce accurate, reliable, comprehensive, and ICH-GCP-aligned deliverables.',
+      'Pharmaceutical regulatory strategy and product development planning are critical throughout the life cycle of a molecule or medical device. We integrate closely with client teams and assist at every stage of research, documentation, and compliance.',
+      'Pharexcel Consulting Private Limited is client-focused, flexible, and cost-effective. Our specialists combine scientific, regulatory, data management, analytics, and technology skills to produce accurate, reliable, comprehensive, and ICH-GCP-aligned deliverables.',
       'We believe in smart work, strong ethics, and quality as our DNA—striving every day to operate with efficiency and confidentiality.',
     ],
     leadershipHeading: 'Leadership & Advisory',
@@ -161,12 +161,12 @@ export const en: TranslationBundle = {
     capabilitiesDesc:
       'A concise summary of the operational domains covered by Pharexcel Consulting across research, compliance, and regulatory filing.',
     capabilitiesList: [
-      'Clinical trial conduct and project management aligned with ICH-GCP',
-      'Pre-clinical studies and toxicology study coordination',
-      'Permitted Daily Exposure (PDE) and OEL report authoring since inception',
-      'Medical device consulting for manufacturing licensing, ISO 13485:2016, CE marking, and FDA 510(k)',
-      'Drug, cosmetic, herbal, and agrochemical regulatory support',
-      'Food manufacturing and packaging support for FSSAI registration and ISO 22000',
+      'Clinical trial conduct, bioequivalence studies, and clinical trial management aligned with ICH-GCP',
+      'Pre-clinical studies, toxicology consulting, and toxicological risk assessment coordination',
+      'Permitted Daily Exposure (PDE), OEL calculations, and HBEL assessments authored since inception',
+      'Medical device regulatory consulting for licensing, ISO 13485 certification support, CE marking, and FDA 510(k) submission',
+      'Pharmaceutical regulatory strategy, CTD dossier preparation, cosmetic, herbal, and agrochemical support',
+      'GMP certification support, analytical method validation coordination, FSSAI registration, and ISO 22000',
     ],
   },
   leadership: {
@@ -195,9 +195,9 @@ export const en: TranslationBundle = {
   },
   services: {
     eyebrow: 'Services',
-    title: 'Scientific & regulatory consulting services',
+    title: 'Clinical, regulatory, toxicology & analytical consulting services',
     description:
-      'Pharexcel Consulting delivers structured research, dossier preparation, toxicology evaluations, quality systems, global market access support, evidence studies, and training across regulated product categories.',
+      'Pharexcel Consulting delivers clinical research consulting, pharmaceutical regulatory consulting, medical device regulatory consulting, analytical services coordination, toxicology consulting (PDE, OEL, and HBEL assessments), GMP quality systems, market access, and manuscript writing services.',
     filterAria: 'Filter consulting services by discipline',
     showingTemplate: 'Showing {count} of {total} practice areas',
     deliverablesHeading: 'Key Activities & Deliverables',
@@ -223,9 +223,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Clinical Research',
         title: 'Clinical Research Services',
         summary:
-          'End-to-end trial design, pharmacology, pharmacovigilance, medical device clinical research, and clinical trial management.',
+          'Clinical research consulting covering clinical trials, bioequivalence studies, clinical evaluation, pharmacovigilance, and clinical trial management.',
         description:
-          'We manage complex clinical development programs across biologics, small molecules, medical devices, and nutraceuticals—executed strictly in accordance with ICH-GCP guidelines within agreed timelines and budgets.',
+          'We manage complex clinical development programs—including bioequivalence studies, clinical evaluation, pharmacovigilance, and medical device clinical research—across biologics, small molecules, medical devices, and nutraceuticals in strict accordance with ICH-GCP guidelines.',
         deliverables: [
           'Clinical Research',
           'Pharmacology',
@@ -239,9 +239,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Regulatory Affairs',
         title: 'Regulatory Affairs',
         summary:
-          'Regulatory strategy, dossier preparation and submission, licensing, approvals, and product registration support.',
+          'Regulatory affairs consulting covering pharmaceutical regulatory strategy, CTD dossiers, CTD dossier preparation, regulatory submissions, and drug approvals support.',
         description:
-          'Our regulatory scientists translate complex product data into compliant submissions for pharmaceuticals, food products, cosmetics, and herbal substances—including pharma export documentation and FSSAI pathways to reduce review friction.',
+          'Our regulatory scientists translate complex product data into compliant CTD dossiers and regulatory submissions for drug approvals, food products, cosmetics, and herbal substances—supporting pharmaceutical regulatory consulting, export documentation, and FSSAI pathways to reduce review friction.',
         deliverables: [
           'Regulatory Strategy',
           'Dossier Preparation',
@@ -255,9 +255,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Toxicology',
         title: 'Toxicology Services',
         summary:
-          'Permitted Daily Exposure (PDE) reports, toxicity study conduct, Biological Evaluation Reports (BER), and ISO 10993 assessments.',
+          'Toxicology consulting for PDE calculations, OEL calculations, HBEL assessments, occupational exposure banding, BER, and pharmaceutical safety assessment.',
         description:
-          'Authored since our founding in 2017, our Permitted Daily Exposure (PDE) and Occupational Exposure Limit (OEL) monographs support shared-facility risk assessments and biological safety evaluations for global manufacturers.',
+          'Authored since our founding in 2017, our Permitted Daily Exposure (PDE), Occupational Exposure Limits (OEL), and Health-Based Exposure Limits (HBEL) assessments support shared-facility toxicological risk assessment, occupational exposure banding, and ISO 10993 biological safety evaluations for global manufacturers.',
         deliverables: [
           'Permitted Daily Exposure (PDE) Reports',
           'Acute, Sub-acute and Chronic Toxicity Studies',
@@ -270,9 +270,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Quality Systems',
         title: 'Quality Systems and Compliance',
         summary:
-          'GMP certification support, GCP and GLP compliance, audit support, and ISO 13485:2016, ISO 9001:2015, and ISO 22000 consulting.',
+          'GMP certification support, GCP and GLP compliance, analytical testing coordination, audit support, and ISO 13485 certification support.',
         description:
-          'We embed resilient quality systems directly into manufacturing, packaging, and research workflows so your organization passes domestic and international regulatory inspections with confidence.',
+          'We embed resilient quality systems directly into manufacturing, analytical testing, packaging, and research workflows—supporting analytical method validation, pharmaceutical method validation coordination, and ISO 13485:2016, ISO 9001:2015, and ISO 22000 readiness for domestic and international inspections.',
         deliverables: [
           'GMP Certification Support',
           'GCP and GLP Compliance',
@@ -287,9 +287,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Market Access',
         title: 'Market Access',
         summary:
-          'Global regulatory pathways covering CE Marking, US FDA, EMA, CDSCO, FSSAI, EFSA, CIB, AYUSH, and Free Sale Certificates.',
+          'Medical device regulatory consulting and global pathways covering FDA 510(k) submission, CE marking, CDSCO regulatory consultancy, AYUSH licensing, FSSAI, EFSA, CIB, and Free Sale Certificates.',
         description:
-          'From initial product classification to commercial entry, we coordinate multi-country registrations and Free Sale Certificates so compliant products reach domestic and export markets without unnecessary delays.',
+          'From medical device registration and initial product classification to commercial entry, we coordinate multi-country regulatory submissions, Clinical Evaluation Reports (CER), CDSCO filings, and Free Sale Certificates so compliant products reach domestic and export markets without unnecessary delays.',
         deliverables: [
           'CE Marking',
           'US FDA Regulatory Support',
@@ -307,9 +307,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Post-Market Support',
         title: 'Marketing and Post-Market Support',
         summary:
-          'Post-Marketing Surveillance (PMS) studies, patient registries, and Real-World Evidence (RWE) studies.',
+          'Post-Marketing Surveillance (PMS), Post-Market Clinical Follow-up (PMCF), patient registries, and Real-World Evidence studies.',
         description:
-          'Sustaining market leadership requires credible clinical evidence after launch. Our teams design observational studies, registries, and real-world evidence programs that strengthen product safety and clinical positioning.',
+          'Sustaining market leadership requires credible clinical evidence after launch. Our teams design Post-Marketing Surveillance (PMS), Post-Market Clinical Follow-up (PMCF), patient registries, and Real-World Evidence studies that strengthen product safety and clinical positioning.',
         deliverables: [
           'Post-Marketing Surveillance (PMS) Studies',
           'Patient Registries',
@@ -335,9 +335,9 @@ export const en: TranslationBundle = {
         categoryLabel: 'Other Services',
         title: 'Other Services',
         summary:
-          'Scientific manuscript writing, medical and scientific writing, research paper preparation, and research publications support.',
+          'Manuscript writing services, scientific manuscript writing, research paper preparation, research publications support, and analytical services coordination.',
         description:
-          'We support sponsors, researchers, and clinical teams in translating study findings into structured scientific documentation, manuscripts, and peer-reviewed research publications.',
+          'We support sponsors, researchers, and clinical teams in translating study findings into structured scientific documentation, Clinical Evaluation Reports (CER), manuscripts, and peer-reviewed research publications, alongside analytical testing and method validation coordination.',
         deliverables: [
           'Scientific Manuscript Writing',
           'Medical and Scientific Writing',
@@ -374,19 +374,19 @@ export const en: TranslationBundle = {
       pharmaceuticals: {
         name: 'Pharmaceuticals & Biologics',
         shortDesc:
-          'Small molecules, biologics, and export formulations supported from pre-clinical strategy through clinical trials, PDE monographs, and commercial licensing.',
+          'Small molecules, biotechnology, biologics, and export formulations supported from pharmaceutical development and clinical trials through CTD dossiers, PDE/OEL/HBEL monographs, and drug approvals coordination.',
         scope: ['Clinical Trials', 'PDE / OEL Monographs', 'Dossier Submissions', 'GMP Compliance'],
       },
       'medical-devices': {
         name: 'Medical Devices',
         shortDesc:
-          'Manufacturing licensing, ISO 13485:2016 QMS setup, ISO 10993-2018 Biological Evaluation Reports, CE marking, and USFDA 510(k) clearance consulting.',
+          'Medical device registration, ISO 13485 certification support, Clinical Evaluation Reports (CER), PMCF, ISO 10993 BER, CE marking, and FDA 510(k) submission consulting.',
         scope: ['ISO 13485:2016', 'BER (ISO 10993)', 'CE Marking', 'USFDA 510(k)'],
       },
       'nutraceuticals-herbals': {
         name: 'Nutraceuticals & Herbal / AYUSH',
         shortDesc:
-          'Plant research, formulation safety evaluation, AYUSH compliance, FSSAI nutraceutical approvals, and evidence-backed market positioning.',
+          'Plant research, formulation safety evaluation, AYUSH licensing, FSSAI nutraceutical approvals, and evidence-backed market positioning.',
         scope: ['Plant Research', 'FSSAI Registration', 'AYUSH Licensing', 'Claim Substantiation'],
       },
       cosmetics: {
@@ -411,21 +411,21 @@ export const en: TranslationBundle = {
   },
   marketAccess: {
     eyebrow: 'Market Access',
-    title: 'Market access, regulatory strategy & commercial entry',
+    title: 'Market access consulting, regulatory strategy & commercial entry',
     description:
-      'Navigating domestic and international regulatory bodies requires structured documentation, clear timelines, and accurate technical data. Pharexcel supports submission preparation and compliance coordination—noting that final approvals always remain the determination of the respective regulatory authority.',
+      'Navigating CDSCO regulatory consultancy, AYUSH licensing, FDA 510(k) submission, CE marking, and international regulatory bodies requires structured documentation, clear timelines, and accurate technical data. Pharexcel supports submission preparation and compliance coordination—noting that final approvals always remain the determination of the respective regulatory authority.',
     pillars: [
       {
         index: '01',
         title: 'Regulatory strategy',
         description:
-          'Product classification, pathway assessment, and dossier planning aligned with domestic and international agency requirements prior to submission.',
+          'Product classification, pharmaceutical regulatory strategy, and CTD dossier planning aligned with domestic and international agency requirements prior to submission.',
       },
       {
         index: '02',
         title: 'Market entry support',
         description:
-          'Dossier compilation, submission coordination, and licensing assistance across CDSCO, FSSAI, CIB, AYUSH, USFDA, CE marking, EMA, and EFSA.',
+          'Regulatory submissions, medical device registration, and licensing assistance across CDSCO, FSSAI, CIB, AYUSH, USFDA, CE marking, EMA, and EFSA.',
       },
       {
         index: '03',
@@ -437,7 +437,7 @@ export const en: TranslationBundle = {
         index: '04',
         title: 'Post-market & related consulting',
         description:
-          'Post-Marketing Surveillance (PMS) studies, patient registries, real-world evidence studies, PDE/OEL reports, and ISO quality system readiness.',
+          'Post-Marketing Surveillance (PMS), Post-Market Clinical Follow-up (PMCF), patient registries, Real-World Evidence studies, PDE/OEL/HBEL reports, and ISO quality system readiness.',
       },
     ],
     authoritiesHeading: 'Regulatory authorities & frameworks',

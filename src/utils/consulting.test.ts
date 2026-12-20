@@ -13,6 +13,13 @@ import {
 import { LANGUAGE_OPTIONS } from '../i18n/types';
 import { TRANSLATIONS } from '../i18n/translations';
 import {
+  KNOWS_ABOUT_TERMS,
+  PAGE_SEO,
+  SITE_URL,
+  buildStructuredData,
+  getCanonicalUrl,
+} from '../seo/pageSeo';
+import {
   filterAuthoritiesByRegion,
   filterServicesByCategory,
   findServiceById,
@@ -250,5 +257,124 @@ test('TRANSLATIONS cover every route, service, industry, authority, and team mem
   );
   assert.equal(TRANSLATIONS.en.leadership.members['rupavati-vikram'].designation, 'Director');
   assert.equal(TRANSLATIONS.en.leadership.members['navanish-vikram'].designation, 'Advisory');
+});
+
+test('PAGE_SEO has unique titles/descriptions, canonical URLs, valid lengths, and JSON-LD', () => {
+  const routes: AppRoute[] = [
+    '/',
+    '/about',
+    '/leadership',
+    '/services',
+    '/industries',
+    '/market-access',
+    '/contact',
+  ];
+
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+
+  for (const route of routes) {
+    const seo = PAGE_SEO[route];
+    assert.ok(seo, `Missing SEO entry for ${route}`);
+    assert.ok(!titles.has(seo.title), `Duplicate title: ${seo.title}`);
+    assert.ok(!descriptions.has(seo.description), `Duplicate description on ${route}`);
+    titles.add(seo.title);
+    descriptions.add(seo.description);
+
+    assert.ok(
+      seo.title.length >= 30 && seo.title.length <= 60,
+      `Title length out of 30-60 range on ${route} (${seo.title.length}): ${seo.title}`,
+    );
+    assert.ok(
+      seo.description.length >= 120 && seo.description.length <= 160,
+      `Description length out of 120-160 range on ${route} (${seo.description.length}): ${seo.description}`,
+    );
+
+    const canonical = getCanonicalUrl(route);
+    assert.ok(canonical.startsWith(SITE_URL));
+
+    const sd = buildStructuredData(route) as { '@graph': Array<{ '@type': string }> };
+    const types = sd['@graph'].map((n) => n['@type']);
+    assert.ok(types.includes('ProfessionalService'));
+    assert.ok(types.includes('WebSite'));
+    assert.ok(types.includes('BreadcrumbList'));
+    if (route === '/services') {
+      assert.ok(types.includes('OfferCatalog'));
+    }
+    if (route === '/leadership') {
+      assert.equal(types.filter((t) => t === 'Person').length, 3);
+    }
+  }
+});
+
+test('Requested SEO keywords are covered across KNOWS_ABOUT_TERMS and English page copy', () => {
+  const englishCorpus = JSON.stringify(TRANSLATIONS.en).toLowerCase();
+  const requiredTerms = [
+    'Clinical Research Consulting',
+    'Clinical Trials',
+    'Bioequivalence Studies',
+    'Clinical Evaluation',
+    'Clinical Trial Management',
+    'Regulatory Affairs Consulting',
+    'CTD Dossiers',
+    'CTD Dossier Preparation',
+    'Regulatory Submissions',
+    'Drug Approvals',
+    'Pharmaceutical Regulatory Strategy',
+    'Medical Device Regulatory Consulting',
+    'FDA 510(k) Submission',
+    'CE Marking',
+    'ISO 13485 Certification Support',
+    'Clinical Evaluation Reports (CER)',
+    'Post-Market Clinical Follow-up (PMCF)',
+    'Analytical Testing',
+    'Analytical Services',
+    'Analytical Method Validation',
+    'Pharmaceutical Method Validation',
+    'Toxicology Consulting',
+    'PDE Calculations',
+    'Permitted Daily Exposure (PDE)',
+    'OEL Calculations',
+    'Occupational Exposure Limits (OEL)',
+    'HBEL Assessments',
+    'Health-Based Exposure Limits (HBEL)',
+    'Toxicological Risk Assessment',
+    'Occupational Exposure Banding',
+    'Pharmaceutical Safety Assessment',
+    'Pharmaceutical Consulting India',
+    'Pharmaceutical Development',
+    'Pharmaceutical Regulatory Consulting',
+    'CDSCO Regulatory Consultancy',
+    'AYUSH Licensing',
+    'GMP Certification Support',
+    'Clinical Research Consulting India',
+    'Medical Device Registration',
+    'Manuscript Writing Services',
+    'Scientific Manuscript Writing',
+    'Research Paper Preparation',
+    'Research Publications Support',
+    'Pharmacovigilance',
+    'Post-Marketing Surveillance',
+    'Patient Registries',
+    'Real-World Evidence Studies',
+    'Market Access Consulting India',
+  ];
+
+  const knowsLower = new Set(KNOWS_ABOUT_TERMS.map((t) => t.toLowerCase()));
+  const seoKwLower = new Set(
+    Object.values(PAGE_SEO).flatMap((p) => p.keywords.map((k) => k.toLowerCase())),
+  );
+
+  for (const term of requiredTerms) {
+    const lower = term.toLowerCase();
+    assert.ok(
+      knowsLower.has(lower) || seoKwLower.has(lower),
+      `Missing keyword from structured data/meta: ${term}`,
+    );
+    assert.ok(
+      englishCorpus.includes(lower) || seoKwLower.has(lower),
+      `Missing keyword from English content/SEO: ${term}`,
+    );
+  }
 });
 

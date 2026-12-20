@@ -10,17 +10,18 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { LeadershipPage } from './pages/LeadershipPage';
 import { MarketAccessPage } from './pages/MarketAccessPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { applyPageSeo } from './seo/applyPageSeo';
 import { normalizeRoute } from './utils/consulting';
 
 function AppContent() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [route, setRoute] = useState<AppRoute>(() =>
     normalizeRoute(window.location.pathname),
   );
 
   useEffect(() => {
-    document.title = t.pageTitles[route];
-  }, [route, t]);
+    applyPageSeo(route, language, t.pageTitles[route]);
+  }, [route, language, t]);
 
   useEffect(() => {
     const normalized = normalizeRoute(window.location.pathname);
