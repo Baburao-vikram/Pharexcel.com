@@ -1,0 +1,6 @@
+{
+  "name": "Pharexcel Consulting",
+  "description": "Full-service clinical research, regulatory affairs, toxicology, quality systems, and global market access consultancy for pharmaceuticals, medical devices, nutraceuticals, cosmetics, herbals, and agrochemicals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
