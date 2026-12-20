@@ -69,6 +69,7 @@ export interface CompanyPillar {
 export const ASSETS = {
   logo: '/src/assets/images/pharexcel_logo.jpg',
   heroLab: '/src/assets/images/hero_clinical_lab_1797754486791.jpg',
+  heroLabVideo: '/assets/aistudio/Untitled_video_4a3140d3.mp4',
   pharmaResearch: '/src/assets/images/sector_pharma_research_1797754486504.jpg',
   medicalDevices: '/src/assets/images/sector_medical_devices_1797754487191.jpg',
   botanicalNutra: '/src/assets/images/sector_botanical_nutra_1797754488470.jpg',

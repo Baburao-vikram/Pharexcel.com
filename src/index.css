@@ -52,6 +52,15 @@
     font-family: "Noto Sans Arabic", "Public Sans", system-ui, sans-serif;
     letter-spacing: normal;
   }
+
+  html:lang(hi), html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3, html:lang(hi) h4, html:lang(hi) h5, html:lang(hi) h6 {
+    font-family: "Noto Sans Devanagari", "Public Sans", system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+
+  html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3 {
+    line-height: 1.26;
+  }
 }
 
 .balance-text {

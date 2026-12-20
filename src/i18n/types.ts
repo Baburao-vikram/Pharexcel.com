@@ -1,6 +1,6 @@
 import type { AppRoute, RegulatoryRegion, ServiceCategory } from '../data/pharexcelData';
 
-export type LanguageCode = 'en' | 'es' | 'fr' | 'de' | 'ko' | 'ja' | 'ru' | 'zh' | 'ar';
+export type LanguageCode = 'en' | 'es' | 'fr' | 'de' | 'ko' | 'ja' | 'ru' | 'zh' | 'ar' | 'hi';
 
 export interface LanguageOption {
   code: LanguageCode;
@@ -20,6 +20,7 @@ export const LANGUAGE_OPTIONS: readonly LanguageOption[] = [
   { code: 'ru', abbr: 'RUS', nativeName: 'Русский', dir: 'ltr', htmlLang: 'ru' },
   { code: 'zh', abbr: 'CHN', nativeName: '中文', dir: 'ltr', htmlLang: 'zh' },
   { code: 'ar', abbr: 'ARB', nativeName: 'العربية', dir: 'rtl', htmlLang: 'ar' },
+  { code: 'hi', abbr: 'HIN', nativeName: 'हिन्दी', dir: 'ltr', htmlLang: 'hi' },
 ] as const;
 
 export interface ServiceTranslation {

@@ -138,7 +138,7 @@ test('findServiceById and formatTelHref work accurately', () => {
   assert.equal(formatTelHref('+91-9878551428'), 'tel:+919878551428');
 });
 
-test('LANGUAGE_OPTIONS lists all nine required languages with exact abbreviations and directions', () => {
+test('LANGUAGE_OPTIONS lists all ten required languages with exact abbreviations and directions', () => {
   assert.deepEqual(
     LANGUAGE_OPTIONS.map((opt) => ({
       code: opt.code,
@@ -156,6 +156,7 @@ test('LANGUAGE_OPTIONS lists all nine required languages with exact abbreviation
       { code: 'ru', abbr: 'RUS', nativeName: 'Русский', dir: 'ltr' },
       { code: 'zh', abbr: 'CHN', nativeName: '中文', dir: 'ltr' },
       { code: 'ar', abbr: 'ARB', nativeName: 'العربية', dir: 'rtl' },
+      { code: 'hi', abbr: 'HIN', nativeName: 'हिन्दी', dir: 'ltr' },
     ],
   );
 });

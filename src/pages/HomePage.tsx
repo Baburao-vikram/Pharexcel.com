@@ -17,6 +17,7 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const { t } = useLanguage();
+  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const featuredServices = SERVICES.slice(0, 4);
 
@@ -62,13 +63,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="lg:col-span-6 flex">
               <div className="relative w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[420px] rounded-lg overflow-hidden bg-[#EAF1F5] border border-[#DCE4EA]">
-                {!heroImgFailed ? (
+                {!heroVideoFailed ? (
+                  <video
+                    src={ASSETS.heroLabVideo}
+                    poster={ASSETS.heroLab}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label="Researchers working inside a modern pharmaceutical clinical research laboratory"
+                    onError={() => setHeroVideoFailed(true)}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                ) : !heroImgFailed ? (
                   <img
                     src={ASSETS.heroLab}
                     alt="Modern pharmaceutical and clinical research laboratory in natural morning light"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover object-center"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#09354B] text-white">
@@ -79,13 +93,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </p>
                   </div>
                 )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#072230]/80 via-[#072230]/35 to-transparent"
-                />
-                <p className="absolute bottom-4 start-5 end-5 text-[13px] font-medium text-white/95 leading-snug">
-                  {t.home.heroCaption}
-                </p>
               </div>
             </div>
           </div>
